@@ -1,0 +1,4 @@
+# شناسهٔ کلاینت وب از Google Cloud Console (نوع Web application).
+# این فایل را کپی کنید به local.properties. خود local.properties commit نمی‌شود.
+sdk.dir=/path/to/Android/sdk
+NAZR_WEB_CLIENT_ID=1234567890-xxxxxxxx.apps.googleusercontent.com

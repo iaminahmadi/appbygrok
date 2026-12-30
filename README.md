@@ -1,5 +1,38 @@
-# appbygrok
+# نذرنامه
 
-Push test from the phone workflow.
+دفتر نذر برای گوشی اندروید. راست‌به‌چپ، با قلم وزیر. یادآوری روی خود گوشی زمان‌بندی می‌شود. گوگل درایو و تقویم اختیاری‌اند و فقط با دکمهٔ شما باز می‌شوند.
 
-This file only checks that writing to the repository works. It is not the app yet.
+این مخزن فقط کد منبع است. فایل نصب (APK) اینجا نیست.
+
+## ساختن
+
+اندروید استودیو با JDK 17 و Android SDK (compileSdk 37، build-tools 36). Gradle پوشهٔ `gradle/wrapper` نسخهٔ ۹.۶ را می‌گیرد.
+
+```bash
+cp local.properties.example local.properties
+```
+
+در `local.properties` مسیر SDK و شناسهٔ کلاینت وب را بگذارید، بعد پروژه را باز کنید و Run بزنید. `local.properties` وارد گیت نمی‌شود.
+
+## ورود گوگل
+
+1. در [Google Cloud Console](https://console.cloud.google.com/) یک پروژه بسازید.
+2. Google Drive API و Google Calendar API را روشن کنید.
+3. صفحهٔ رضایت OAuth را پر کنید. اگر برنامه در حالت Testing است، ایمیل خودتان را به‌عنوان کاربر آزمایشی اضافه کنید.
+4. یک OAuth Client از نوع **Web application** بسازید. شناسه‌اش را در `NAZR_WEB_CLIENT_ID` بگذارید و دوباره بسازید.
+5. برای Credential Manager روی اندروید، SHA-1 امضای دیباگ را هم به‌صورت کلاینت Android (همان package `ir.ahmadi.nazrnameh`) ثبت کنید.
+
+دکمه‌ها:
+
+- **ورود** فقط ایمیل حساب را می‌گیرد.
+- **اجازه** دامنه‌های `drive.file` و `calendar.app.created` را می‌خواهد.
+- **ارسال** پوشهٔ «نذرنامه» و فایل `nazr.json` را روی درایو می‌نویسد. رویداد تقویم فقط اگر کلید «تقویم گوگل» روشن باشد ساخته می‌شود.
+- **دریافت** همان فایل را برمی‌گرداند و یادآوری‌ها را دوباره تنظیم می‌کند.
+
+تقویم با منطقهٔ زمانی `Asia/Tehran` است. بعد از روشن شدن گوشی، `BootReceiver` آلارم‌ها را از نو می‌چیند. اگر اجازهٔ آلارم دقیق داده نشده باشد، آلارم تقریبی (`setAndAllowWhileIdle`) استفاده می‌شود.
+
+## داده
+
+همهٔ نذرها در `files/nazr.json` روی گوشی است. درایو فقط همان پرونده را می‌بیند (`drive.file`)، نه بقیهٔ فایل‌های شما.
+
+قلم وزیر با مجوز OFL در `third_party/Vazir-OFL.txt`.
