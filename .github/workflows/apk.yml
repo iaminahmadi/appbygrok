@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -32,9 +35,19 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nazrnameh-debug
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk nazrnameh.apk
+          notes="بیلد دیباگ از ${GITHUB_SHA}"
+          if gh release view apk >/dev/null 2>&1; then
+            gh release upload apk nazrnameh.apk --clobber
+            gh release edit apk --title "نذرنامه" --notes "$notes" --latest --prerelease
+          else
+            gh release create apk nazrnameh.apk \
+              --title "نذرنامه" \
+              --notes "$notes" \
+              --latest \
+              --prerelease
+          fi
